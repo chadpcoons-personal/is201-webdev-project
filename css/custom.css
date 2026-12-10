@@ -1,0 +1,28 @@
+/* Brand adaptation layered after the unchanged Clean Blog Bootstrap CSS. */
+:root{--cream:#f4efe6;--moss-900:#1a2018;--moss-800:#232b21;--moss-700:#2e382c;--moss-500:#495244;--moss-100:#d3d5c8;--amber:#dcb078}
+html{scroll-behavior:smooth}
+body{background:var(--cream);color:var(--moss-800);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:17px;line-height:1.65}
+a{color:var(--moss-700);text-decoration-color:var(--amber);text-underline-offset:.2em}
+a:hover{color:var(--moss-900)}
+:focus-visible{outline:2px solid var(--moss-700);outline-offset:3px}
+#mainNav .navbar-brand{letter-spacing:.02em}
+header.masthead{background-position:center 58%;margin-bottom:3rem}
+header.masthead:before{background:linear-gradient(90deg,rgba(26,32,24,.86),rgba(26,32,24,.54) 62%,rgba(26,32,24,.32));opacity:1}
+header.masthead .site-heading{text-align:left;padding:165px 0 140px}
+.hero-kicker,.section-kicker{display:flex;align-items:center;gap:.75rem;font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:.73rem;font-weight:700;letter-spacing:.19em;text-transform:uppercase}
+.hero-kicker:before,.section-kicker:before{content:"";display:inline-block;width:1.5rem;height:2px;background:var(--amber);flex:none}
+.hero-kicker{color:var(--amber);margin:0 0 .85rem}.section-kicker{color:var(--moss-700);margin:0 0 .5rem}
+header.masthead .site-heading h1{color:var(--cream);font-family:Georgia,'Times New Roman',serif;font-size:clamp(3.1rem,6vw,5.2rem);font-weight:400;letter-spacing:-.02em}
+header.masthead .site-heading .subheading{color:var(--cream);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:1.16rem;line-height:1.5;max-width:560px}
+main#resume{padding-bottom:4rem}#resume h2{color:var(--moss-900);font-family:Georgia,'Times New Roman',serif;font-size:clamp(2rem,3vw,2.55rem);font-weight:400;letter-spacing:-.02em;margin:.25rem 0 1.25rem}
+#resume h3{color:var(--moss-900);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:1.1rem;font-weight:700;margin:0}
+#resume p,#resume li{font-size:1rem;line-height:1.7}.resume-intro p:last-child{margin-top:0}.resume-entry{margin:0 0 1.75rem}.resume-entry:last-child{margin-bottom:0}
+.profile-layout{display:grid;grid-template-columns:minmax(0,1fr) 235px;gap:2.5rem;align-items:center}.profile-copy p{max-width:62ch}.profile-location{font-size:.88rem!important;color:var(--moss-500);margin-top:1.2rem!important}
+.portrait-frame{margin:0;padding:7px;background:var(--cream);border:1px solid var(--moss-100)}.portrait-frame img{display:block;width:100%;height:auto;object-fit:cover}.portrait-frame figcaption{padding:.55rem .2rem .1rem;color:var(--moss-500);font-size:.76rem;text-align:right}
+.entry-head{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}.entry-head span{color:var(--moss-500);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-size:.84rem;white-space:nowrap}.entry-role{font-size:.9rem!important;color:var(--moss-500);margin:.15rem 0 .4rem!important}
+#resume ul{padding-left:1.4rem;margin:.5rem 0 0}#resume li{padding:.15rem 0}.skill-list{display:grid;grid-template-columns:1fr 1fr;gap:.25rem 1rem}
+hr.my-4{border-color:var(--moss-100);opacity:1;margin:2.1rem 0!important}
+footer{background:var(--moss-700);border-color:var(--moss-700)!important;padding:2rem 0;color:var(--cream)}footer .footer-label{color:var(--cream);font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;font-weight:700;letter-spacing:.08em;margin:0 0 .4rem}footer p{margin:.3rem 0}footer .text-muted{color:var(--moss-100)!important}footer a{color:var(--amber)}footer a:hover{color:var(--cream)}
+@media(max-width:800px){.profile-layout{grid-template-columns:minmax(0,1fr) 185px;gap:1.5rem}}
+@media(max-width:650px){header.masthead .site-heading{padding:135px 0 95px}.profile-layout{grid-template-columns:1fr}.portrait-frame{max-width:240px}.entry-head{display:block}.entry-head span{display:block;margin-top:.25rem}.skill-list{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

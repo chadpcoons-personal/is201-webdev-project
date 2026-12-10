@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A student-made guide to exploring Utah's national parks, with a video and an interactive Tableau visualization.">
+  <title>Utah, by the Trail | From-Scratch Page</title>
+  <link rel="stylesheet" href="css/fromscratch.css">
+</head>
+<body id="top">
+  <div class="page-shell">
+    <div class="topbar">
+      <a class="wordmark" href="scratch.html" aria-current="page">UTAH / BY THE TRAIL</a>
+      <nav aria-label="Main navigation">
+        <a href="index.html">Résumé</a>
+        <a href="webapp.html">Park Finder App</a>
+        <a href="#explore">Explore below ↓</a>
+      </nav>
+    </div>
+
+    <div class="hero">
+      <img src="assets/img/utah-canyon-original.png" alt="Illustrated Utah canyon landscape with a winding trail and layered sandstone cliffs">
+      <div class="hero-copy">
+        <p class="eyebrow">A GUIDE TO UTAH'S NATIONAL PARKS</p>
+        <h1>Find a little room to wander.</h1>
+        <p>Five remarkable Utah landscapes. One good excuse to step outside and look closer.</p>
+        <a class="button" href="#explore">Start exploring</a>
+      </div>
+    </div>
+
+    <main id="explore">
+      <div class="intro-grid">
+        <div class="intro-heading">
+          <p class="eyebrow">THE BIG FIVE</p>
+          <h2>A different kind of wonder in every park.</h2>
+        </div>
+        <div class="intro-text">
+          <p>Utah's national parks offer a striking mix of arches, canyons, cliffs, hoodoos, and quiet desert roads. This page is a starting point for choosing a landscape that fits your curiosity.</p>
+          <p>Try the <a href="webapp.html">interactive Park Finder</a> to get a recommendation based on the kind of day you want.</p>
+        </div>
+      </div>
+
+      <div class="card-row" aria-label="Park highlights">
+        <div class="park-card"><span>01 / ARCHES</span><h3>Natural sculpture</h3><p>Look for stone openings and wide desert horizons.</p></div>
+        <div class="park-card"><span>02 / CANYONLANDS</span><h3>Big perspectives</h3><p>Choose this landscape when you want to feel the scale of the Colorado Plateau.</p></div>
+        <div class="park-card"><span>03 / CAPITOL REEF</span><h3>Quiet discovery</h3><p>Follow a slower road through cliffs, folds, and historic orchards.</p></div>
+        <div class="park-card"><span>04 / BRYCE CANYON</span><h3>Otherworldly forms</h3><p>See an amphitheater of colorful hoodoos from the rim or below.</p></div>
+        <div class="park-card"><span>05 / ZION</span><h3>Canyon drama</h3><p>Experience towering walls and a landscape shaped by the Virgin River.</p></div>
+      </div>
+
+      <div class="planning-block">
+        <div>
+          <p class="eyebrow">A SIMPLE WAY TO BEGIN</p>
+          <h2>Plan the experience, then the itinerary.</h2>
+          <p>Use this short checklist before choosing a route. A good park day begins with the kind of experience you hope to have.</p>
+        </div>
+        <ol>
+          <li>Pick the feeling you want from the day.
+            <ul>
+              <li>Wide overlooks and photography</li>
+              <li>A close-up walk among rock formations</li>
+              <li>A quieter, slower pace</li>
+            </ul>
+          </li>
+          <li>Match your available time and energy to a park.</li>
+          <li>Check the <a href="https://www.nps.gov/index.htm" target="_blank" rel="noopener noreferrer">National Park Service</a> for current conditions before you go.</li>
+        </ol>
+      </div>
+
+      <section class="media-section" aria-labelledby="watch-heading">
+        <div class="section-heading"><p class="eyebrow">WATCH</p><h2 id="watch-heading">A glimpse of red-rock country</h2><p>A short visual introduction to Arches, Canyonlands, and Zion from Visit The USA.</p></div>
+        <div class="video-wrap">
+          <iframe src="https://www.youtube-nocookie.com/embed/LP0M22wcFu8" title="Utah's National Parks: Arches, Canyonlands and Zion" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+        <p class="source-line">Video: <a href="https://www.youtube.com/watch?v=LP0M22wcFu8" target="_blank" rel="noopener noreferrer">Visit The USA on YouTube</a>.</p>
+      </section>
+
+      <section class="media-section" aria-labelledby="data-heading">
+        <div class="section-heading"><p class="eyebrow">EXPLORE THE DATA</p><h2 id="data-heading">See how park visitation changes</h2><p>Use the controls inside this live Tableau Public dashboard to explore U.S. national park visitation trends.</p></div>
+        <div class="tableau-frame">
+          <div class="tableauPlaceholder" id="national-parks-viz" style="position:relative">
+            <noscript><a href="https://public.tableau.com/app/profile/kinsey.n.miller/viz/USNationalParksVisitationTrends/Dashboard">View the interactive dashboard on Tableau Public</a></noscript>
+            <object class="tableauViz" style="display:none;">
+              <param name="host_url" value="https%3A%2F%2Fpublic.tableau.com%2F">
+              <param name="embed_code_version" value="3">
+              <param name="site_root" value="">
+              <param name="name" value="USNationalParksVisitationTrends/Dashboard">
+              <param name="tabs" value="no">
+              <param name="toolbar" value="yes">
+              <param name="showVizHome" value="no">
+            </object>
+          </div>
+          <script>
+            (function () {
+              const placeholder = document.getElementById('national-parks-viz');
+              const viz = placeholder.getElementsByTagName('object')[0];
+              viz.style.width = '100%';
+              viz.style.height = '760px';
+              const script = document.createElement('script');
+              script.src = 'https://public.tableau.com/javascripts/api/viz_v1.js';
+              viz.parentNode.insertBefore(script, viz);
+            }());
+          </script>
+        </div>
+        <p class="source-line">Dashboard by Kinsey N. Miller. <a href="https://public.tableau.com/app/profile/kinsey.n.miller/viz/USNationalParksVisitationTrends/Dashboard" target="_blank" rel="noopener noreferrer">Open the interactive visualization on Tableau Public</a>.</p>
+      </section>
+
+      <div class="end-card">
+        <div><p class="eyebrow">YOUR NEXT STOP</p><h2>Which park feels like yours?</h2><p>Answer a few questions in the interactive Park Finder and see the match.</p></div>
+        <a class="button button-light" href="webapp.html">Open Park Finder →</a>
+      </div>
+    </main>
+
+    <div class="footer"><span>Original landscape illustration made for this project with AI image generation.</span><a href="#top">Back to top ↑</a></div>
+  </div>
+</body>
+</html>

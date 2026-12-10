@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive Utah national park finder with a personal shortlist.">
+  <title>Park Finder | Utah, by the Trail</title>
+  <style>
+    :root{--ink:#1d3034;--rust:#aa5437;--paper:#fffdf9;--sand:#f4eee4;--line:#ddd5c8;--muted:#607075;--sage:#dde8db}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--sand);color:var(--ink);font:16px/1.55 Arial,Helvetica,sans-serif}button,select{font:inherit}button{cursor:pointer}a{color:#803a29}a:hover{color:#53251b}
+    .shell{max-width:1250px;min-height:100vh;margin:auto;background:var(--paper);box-shadow:0 15px 60px #1c2c3112}
+    header{padding:1.1rem 4%;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--line)}
+    .brand{font-size:.86rem;font-weight:800;letter-spacing:.12em;color:var(--ink);text-decoration:none}nav{display:flex;gap:1.25rem;flex-wrap:wrap}nav a{text-decoration:none;font-weight:700;font-size:.9rem}
+    .hero{padding:4.5rem 4% 4rem;background:linear-gradient(110deg,#17353e 10%,#24545b 55%,#b96e49 130%);color:white}
+    .eyebrow{margin:0 0 .7rem;color:#f6ba91;font-size:.75rem;font-weight:800;letter-spacing:.17em}.hero h1{font:normal clamp(2.7rem,5vw,5.1rem)/1.06 Georgia,'Times New Roman',serif;letter-spacing:-.045em;max-width:780px;margin:.2rem 0 1rem}.hero p:last-child{max-width:650px;font-size:1.07rem;color:#dbe7e4}
+    main{padding:3rem 4% 5rem}.layout{display:grid;grid-template-columns:minmax(320px,.92fr) minmax(380px,1.08fr);gap:2rem;align-items:start}
+    .panel{background:#fff;border:1px solid var(--line);border-radius:6px;box-shadow:0 6px 25px #1c2c310a}.controls{padding:2rem}.step{margin-bottom:1.6rem}.step:last-of-type{margin-bottom:1.9rem}.step-label{display:block;font-weight:800;margin-bottom:.5rem}.step-note{font-size:.84rem;color:var(--muted);margin:.15rem 0 .65rem}
+    .choice-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem}.choice{position:relative}.choice input{position:absolute;opacity:0}.choice label{display:block;height:100%;padding:.82rem .85rem;border:1px solid var(--line);border-radius:4px;background:#fcfaf6;font-size:.92rem;font-weight:700;cursor:pointer;transition:.2s}.choice label small{display:block;color:var(--muted);font-weight:400}.choice input:checked+label{border-color:var(--rust);background:#fff0e8;box-shadow:inset 0 0 0 1px var(--rust)}.choice input:focus-visible+label{outline:3px solid #1a6f89;outline-offset:2px}
+    select{width:100%;padding:.8rem;background:#fcfaf6;border:1px solid #c7bdb0;border-radius:4px;color:var(--ink)}.actions{display:flex;flex-wrap:wrap;gap:.65rem}.primary,.secondary{padding:.83rem 1.15rem;border:1px solid var(--rust);border-radius:4px;font-weight:800}.primary{background:var(--rust);color:#fff}.primary:hover{background:#8c3d29}.secondary{background:#fff;color:var(--rust)}.secondary:hover{background:#fff0e8}
+    .results{padding:2rem}.results h2,.saved h2{font:normal 2rem/1.15 Georgia,'Times New Roman',serif;letter-spacing:-.025em;margin:.1rem 0 1rem}.empty{padding:2.8rem 1.3rem;text-align:center;background:#f5f1e9;border-radius:4px;color:var(--muted)}.empty strong{display:block;color:var(--ink);font:normal 1.55rem Georgia,'Times New Roman',serif;margin-bottom:.45rem}.hidden{display:none!important}
+    .result-top{display:flex;justify-content:space-between;align-items:start;gap:1rem}.match{color:var(--rust);font-size:.75rem;font-weight:800;letter-spacing:.14em}.result-title{font:normal clamp(2rem,3vw,3rem)/1.08 Georgia,'Times New Roman',serif;margin:.35rem 0}.result-sub{color:var(--muted);margin:.2rem 0 1rem}.score{border-radius:100px;background:var(--sage);padding:.4rem .75rem;font-size:.8rem;font-weight:800;white-space:nowrap}.result-desc{font-size:1.02rem}.why{padding:1rem 1.2rem;background:#eff2eb;border-left:4px solid #789078;margin:1.2rem 0}.why h3{margin:0 0 .35rem;font-size:.85rem;text-transform:uppercase;letter-spacing:.08em}.why p{margin:0}.facts{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1.2rem 0}.fact{padding:1rem;background:#f8f4ee}.fact b{display:block;font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--rust-dark,#803a29)}.fact span{font-size:.91rem}.rank-list{margin:1.6rem 0 0;padding:0;list-style:none}.rank-list li{display:flex;justify-content:space-between;gap:1rem;border-top:1px solid var(--line);padding:.65rem 0;font-size:.89rem}.rank-list b{color:var(--rust)}
+    .saved{margin-top:2rem;padding:2rem}.saved p{color:var(--muted);margin-top:0}.saved-list{display:flex;flex-wrap:wrap;gap:.6rem;min-height:2.5rem}.saved-chip{display:inline-flex;align-items:center;gap:.6rem;background:var(--sage);padding:.45rem .6rem .45rem .8rem;border-radius:30px;font-size:.88rem;font-weight:700}.saved-chip button{background:#fff;border:0;border-radius:50%;width:1.45rem;height:1.45rem;line-height:1;color:var(--ink)}.saved-chip button:hover{background:#ffd9cd}.saved-empty{color:var(--muted);font-size:.9rem}
+    .disclaimer{font-size:.84rem;color:var(--muted);margin-top:1.4rem}.disclaimer a{font-weight:700}footer{padding:1.4rem 4%;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+    @media(max-width:820px){.layout{grid-template-columns:1fr}.hero{padding:3.5rem 4%}.results{min-height:300px}}@media(max-width:520px){header{flex-direction:column;align-items:flex-start}.choice-grid,.facts{grid-template-columns:1fr}.controls,.results,.saved{padding:1.35rem}.hero h1{font-size:2.7rem}}
+
+    /* Chad's cream / moss / amber brand palette. */
+    :root{--ink:#232b21;--heading:#1a2018;--moss:#2e382c;--rust:#dcb078;--rust-dark:#2e382c;--paper:#f4efe6;--sand:#f4efe6;--line:#d3d5c8;--muted:#495244;--sage:#e9eadf}
+    body{font:17px/1.65 'Helvetica Neue',Helvetica,Arial,sans-serif}
+    a{color:var(--moss);text-decoration-color:var(--rust);text-underline-offset:.2em}
+    a:hover{color:var(--heading);background:var(--rust)}
+    .shell{background:var(--paper);box-shadow:none}
+    .hero{background:linear-gradient(110deg,#232b21 0%,#2e382c 70%,#3a4337 100%);color:var(--paper)}
+    .hero p:last-child{color:var(--paper)}.eyebrow{color:var(--rust)}
+    .controls .eyebrow,.results .eyebrow{color:var(--moss);display:flex;align-items:center;gap:.7rem}
+    .controls .eyebrow:before,.results .eyebrow:before{content:"";width:1.5rem;height:2px;background:var(--rust)}
+    .panel{background:var(--paper);border-color:var(--line);box-shadow:none}
+    .choice label,select{background:var(--paper);border-color:var(--line)}
+    .choice input:checked+label{border-color:var(--moss);background:var(--sage);box-shadow:inset 0 0 0 1px var(--moss)}
+    .choice input:focus-visible+label,:focus-visible{outline:2px solid var(--moss);outline-offset:3px}
+    .primary,.secondary{border-color:var(--rust);border-radius:2px}
+    .primary{background:var(--rust);color:var(--ink)}.primary:hover{background:var(--moss);color:var(--paper);border-color:var(--moss)}
+    .secondary{background:var(--paper);color:var(--moss)}.secondary:hover{background:var(--sage)}
+    .empty{background:var(--sage)}.match{color:var(--moss)}.score{background:var(--sage)}
+    .why{background:var(--sage);border-left-color:var(--rust)}.fact{background:var(--sage)}.rank-list b{color:var(--moss)}
+    .saved-chip{background:var(--sage)}.saved-chip button{background:var(--paper)}.saved-chip button:hover{background:var(--rust)}
+    footer{background:var(--moss);color:var(--paper);border:0}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header><a class="brand" href="scratch.html">UTAH / BY THE TRAIL</a><nav aria-label="Main navigation"><a href="scratch.html">Explore the parks</a><a href="index.html">Résumé</a></nav></header>
+    <div class="hero"><p class="eyebrow">UTAH PARK FINDER</p><h1>Find your kind of park.</h1><p>Choose the scene, pace, and atmosphere you want. Park Finder compares your choices with Utah's five national parks and builds a personal shortlist.</p></div>
+    <main>
+      <div class="layout">
+        <section class="panel controls" aria-labelledby="preferences-title">
+          <p class="eyebrow" >YOUR PREFERENCES</p><h2 id="preferences-title" style="font:normal 2rem Georgia,'Times New Roman',serif;margin:.1rem 0 1.7rem">What sounds good today?</h2>
+          <form id="finder-form">
+            <div class="step"><span class="step-label">1. Pick a landscape</span><p class="step-note">Choose the view that draws you in.</p><div class="choice-grid">
+              <div class="choice"><input type="radio" name="landscape" id="land-arches" value="arches" checked><label for="land-arches">Arches &amp; shapes<small>Stone details</small></label></div>
+              <div class="choice"><input type="radio" name="landscape" id="land-canyons" value="canyons"><label for="land-canyons">Vast canyons<small>Big horizons</small></label></div>
+              <div class="choice"><input type="radio" name="landscape" id="land-hoodoos" value="hoodoos"><label for="land-hoodoos">Hoodoos &amp; color<small>Unusual formations</small></label></div>
+              <div class="choice"><input type="radio" name="landscape" id="land-river" value="river"><label for="land-river">Cliffs &amp; water<small>Immersive scenery</small></label></div>
+            </div></div>
+            <div class="step"><label class="step-label" for="pace">2. Choose your pace</label><p class="step-note">There is no wrong way to enjoy a park.</p><select id="pace" name="pace"><option value="easy">Easygoing overlooks and short walks</option><option value="moderate">A balanced day of walking and stops</option><option value="active">An active day on the trail</option></select></div>
+            <div class="step"><label class="step-label" for="mood">3. Choose your atmosphere</label><select id="mood" name="mood"><option value="quiet">I would love some quiet</option><option value="iconic">Show me iconic sights</option><option value="curious">I want to explore at my own pace</option></select></div>
+            <div class="actions"><button class="primary" type="submit">Find my park →</button><button class="secondary" id="surprise" type="button">Surprise me</button><button class="secondary" id="reset" type="reset">Reset</button></div>
+          </form>
+        </section>
+        <section class="panel results" aria-labelledby="result-heading" aria-live="polite">
+          <p class="eyebrow" >YOUR PARK MATCH</p><h2 id="result-heading">Your result</h2>
+          <div id="empty" class="empty"><strong>Adventure starts with a choice.</strong>Choose your preferences and tap “Find my park” to see a tailored recommendation.</div>
+          <div id="result" class="hidden">
+            <div class="result-top"><div><span class="match">TOP MATCH</span><h3 class="result-title" id="park-name"></h3><p class="result-sub" id="park-tagline"></p></div><span class="score" id="match-score"></span></div>
+            <p class="result-desc" id="park-description"></p>
+            <div class="why"><h3>Why this fits</h3><p id="match-reason"></p></div>
+            <div class="facts"><div class="fact"><b>Start with</b><span id="park-start"></span></div><div class="fact"><b>Best for</b><span id="park-best"></span></div></div>
+            <button class="primary" type="button" id="save-park">Save to my shortlist</button>
+            <h4 style="margin:1.7rem 0 .4rem">How the five parks ranked</h4><ol class="rank-list" id="ranking"></ol>
+          </div>
+          <p class="disclaimer">This is a playful guide, not a trail or safety recommendation. Check the <a href="https://www.nps.gov/index.htm" target="_blank" rel="noopener noreferrer">National Park Service</a> for current conditions, permits, and access before traveling.</p>
+        </section>
+      </div>
+      <section class="panel saved" aria-labelledby="saved-heading"><h2 id="saved-heading">My park shortlist</h2><p>Save a result, try different choices, and compare the parks that interest you. Your shortlist stays in this browser.</p><div class="saved-list" id="saved-list"></div></section>
+    </main>
+    <footer>Park Finder is a playful starting point. Plan your visit with current information from the National Park Service.</footer>
+  </div>
+  <script>
+    const parks = [
+      {id:'arches',name:'Arches National Park',tagline:'A gallery of sandstone forms',description:'A landscape for noticing the sculptural details of red rock, with memorable short walks and broad desert views.',landscape:'arches',pace:'moderate',mood:'iconic',start:'A short walk to a viewpoint',best:'Natural arches and photography'},
+      {id:'canyonlands',name:'Canyonlands National Park',tagline:'The grand-scale choice',description:'Canyons and mesas stretch toward the horizon. This match rewards curiosity, time, and a love of wide-open space.',landscape:'canyons',pace:'active',mood:'quiet',start:'A scenic overlook',best:'Expansive canyon views'},
+      {id:'capitol-reef',name:'Capitol Reef National Park',tagline:'Take the slower road',description:'Cliffs, folds, and quiet roads make this a strong match when you want room to wander and discover.',landscape:'canyons',pace:'easy',mood:'curious',start:'A scenic drive and short walk',best:'A quieter day of discovery'},
+      {id:'bryce',name:'Bryce Canyon National Park',tagline:'Color and form in every direction',description:'The hoodoo-filled amphitheater is especially compelling when distinctive shapes and a colorful rim view call to you.',landscape:'hoodoos',pace:'moderate',mood:'iconic',start:'An amphitheater overlook',best:'Hoodoos and changing light'},
+      {id:'zion',name:'Zion National Park',tagline:'Step inside the canyon',description:'Soaring cliffs and the Virgin River create an immersive canyon setting for a day that feels close to the landscape.',landscape:'river',pace:'active',mood:'iconic',start:'The main canyon',best:'Towering cliffs and river scenery'}
+    ];
+    const form=document.getElementById('finder-form');
+    const savedKey='is201-park-shortlist-v1';
+    let currentPark=null;
+    let saved=[];
+    try{const parsed=JSON.parse(localStorage.getItem(savedKey)||'[]');saved=Array.isArray(parsed)?parsed.filter(id=>parks.some(p=>p.id===id)):[]}catch(_){saved=[]}
+    function scorePark(park,choices){
+      let score=0;
+      if(park.landscape===choices.landscape)score+=5;
+      if(park.pace===choices.pace)score+=3;
+      if(park.mood===choices.mood)score+=2;
+      if(choices.landscape==='arches'&&park.id==='canyonlands')score+=1;
+      if(choices.landscape==='river'&&park.id==='canyonlands')score+=1;
+      if(choices.pace==='easy'&&park.id==='arches')score+=1;
+      return score;
+    }
+    function showResults(choices){
+      const ranking=parks.map(p=>({park:p,score:scorePark(p,choices)})).sort((a,b)=>b.score-a.score||a.park.name.localeCompare(b.park.name));
+      const winner=ranking[0];currentPark=winner.park;
+      document.getElementById('empty').classList.add('hidden');document.getElementById('result').classList.remove('hidden');
+      document.getElementById('park-name').textContent=winner.park.name;
+      document.getElementById('park-tagline').textContent=winner.park.tagline;
+      document.getElementById('park-description').textContent=winner.park.description;
+      document.getElementById('match-score').textContent=winner.score+' / 10 match points';
+      const reasons=[];
+      if(winner.park.landscape===choices.landscape)reasons.push('the landscape you selected');
+      if(winner.park.pace===choices.pace)reasons.push('your preferred pace');
+      if(winner.park.mood===choices.mood)reasons.push('the atmosphere you want');
+      const reasonText=reasons.length>1?reasons.slice(0,-1).join(', ')+' and '+reasons.at(-1):reasons[0];
+      document.getElementById('match-reason').textContent=reasons.length?'It matches '+reasonText+'—a strong starting point for planning your day.':'It offers the closest overall mix of the landscape, pace, and atmosphere you chose.';
+      document.getElementById('park-start').textContent=winner.park.start;
+      document.getElementById('park-best').textContent=winner.park.best;
+      const list=document.getElementById('ranking');list.replaceChildren();ranking.forEach(({park,score},i)=>{const li=document.createElement('li');const name=document.createElement('span');name.textContent=(i+1)+'. '+park.name;const points=document.createElement('b');points.textContent=score+' pts';li.append(name,points);list.append(li)});
+      document.getElementById('save-park').textContent=saved.includes(currentPark.id)?'Saved to my shortlist ✓':'Save to my shortlist';
+    }
+    function choicesFromForm(){return{landscape:form.elements.landscape.value,pace:form.elements.pace.value,mood:form.elements.mood.value}}
+    form.addEventListener('submit',e=>{e.preventDefault();showResults(choicesFromForm())});
+    document.getElementById('surprise').addEventListener('click',()=>{const landscapes=['arches','canyons','hoodoos','river'];const paces=['easy','moderate','active'];const moods=['quiet','iconic','curious'];const pick=a=>a[Math.floor(Math.random()*a.length)];const c={landscape:pick(landscapes),pace:pick(paces),mood:pick(moods)};form.elements.landscape.value=c.landscape;form.elements.pace.value=c.pace;form.elements.mood.value=c.mood;showResults(c)});
+    form.addEventListener('reset',()=>{currentPark=null;document.getElementById('result').classList.add('hidden');document.getElementById('empty').classList.remove('hidden')});
+    function persist(){try{localStorage.setItem(savedKey,JSON.stringify(saved))}catch(_){}}
+    function renderSaved(){const el=document.getElementById('saved-list');el.replaceChildren();if(!saved.length){const empty=document.createElement('span');empty.className='saved-empty';empty.textContent='No parks saved yet.';el.append(empty);return}saved.forEach(id=>{const park=parks.find(p=>p.id===id);const chip=document.createElement('span');chip.className='saved-chip';chip.append(document.createTextNode(park.name));const remove=document.createElement('button');remove.type='button';remove.setAttribute('aria-label','Remove '+park.name+' from shortlist');remove.textContent='×';remove.addEventListener('click',()=>{saved=saved.filter(item=>item!==id);persist();renderSaved();if(currentPark&&currentPark.id===id)document.getElementById('save-park').textContent='Save to my shortlist'});chip.append(remove);el.append(chip)})}
+    document.getElementById('save-park').addEventListener('click',()=>{if(!currentPark||saved.includes(currentPark.id))return;saved.push(currentPark.id);persist();renderSaved();document.getElementById('save-park').textContent='Saved to my shortlist ✓'});
+    renderSaved();
+  </script>
+</body>
+</html>
